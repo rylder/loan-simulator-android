@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Loan Simulator</string>
+
+    <string name="conditions_current_rate">Current rate: %1$s</string>
+    <string name="conditions_max_amount">Limit: %1$s</string>
+    <string name="conditions_promo_badge">Promo</string>
+
+    <string name="form_title">Run your simulation</string>
+    <string name="form_nickname_label">Nickname (optional)</string>
+    <string name="form_amount_label">Amount (R$)</string>
+    <string name="form_term_label">Term (months)</string>
+    <string name="form_submit_button">Simulate</string>
+
+    <string name="result_title">Your simulation</string>
+    <string name="simulation_detail">Asked for %1$s · rate %2$s · total %3$s</string>
+    <string name="simulation_anonymous">Anonymous</string>
+
+    <string name="latest_title">Latest simulations (live)</string>
+    <string name="latest_empty">Nobody has simulated yet. Be the first!</string>
+
+    <string name="error_nickname_length">Nickname must have at most 30 characters</string>
+    <string name="error_amount_required">Enter an amount</string>
+    <string name="error_amount_min">Minimum amount is R$ 500.00</string>
+    <string name="error_amount_max">Amount above the allowed limit</string>
+    <string name="error_term_required">Enter a term</string>
+    <string name="error_term_range">Term must be between 6 and 60 months</string>
+    <string name="error_network">Could not reach the server. Is the backend running?</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="retry_button">Try again</string>
+</resources>
