@@ -169,10 +169,9 @@ class SimulationViewModel(
 
     private fun messageOf(exception: LoanSimulatorException): UiText =
         when (exception) {
-            is LoanSimulatorException.Business -> {
-                val message = exception.fieldErrors.values.firstOrNull() ?: exception.message
-                message?.let(UiText::Dynamic) ?: UiText.Resource(R.string.error_generic)
-            }
+            is LoanSimulatorException.AmountAboveLimit -> UiText.Resource(R.string.error_amount_max)
+            is LoanSimulatorException.InvalidInput -> UiText.Resource(R.string.error_invalid_data)
+            is LoanSimulatorException.Business -> UiText.Resource(R.string.error_generic)
             is LoanSimulatorException.Network -> UiText.Resource(R.string.error_network)
             is LoanSimulatorException.Unexpected -> UiText.Resource(R.string.error_generic)
         }

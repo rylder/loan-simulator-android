@@ -334,10 +334,10 @@ private fun ErrorContent(
 private fun SimulationScreenPreview() {
     val simulation = SimulationItemUiModel(
         id = 1,
-        nickname = "Compose dev",
+        nickname = "Dev do Compose",
         installmentLabel = "24x R$ 522,15",
         requestedAmountLabel = "R$ 10.000,00",
-        monthlyRateLabel = "1,89%/month",
+        monthlyRateLabel = "1,89% a.m.",
         totalAmountLabel = "R$ 12.531,60",
     )
     LoanSimulatorTheme {
@@ -345,7 +345,7 @@ private fun SimulationScreenPreview() {
             state = SimulationState.Success(
                 SimulationUiModel(
                     conditions = ConditionsUiModel(
-                        monthlyRateLabel = "1,89%/month",
+                        monthlyRateLabel = "1,89% a.m.",
                         maxAmountLabel = "R$ 50.000,00",
                         maxAmount = BigDecimal("50000"),
                         isPromo = false,

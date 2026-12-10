@@ -71,8 +71,8 @@ class SimulationViewModelTest {
     }
 
     @Test
-    fun `should emit message when backend rejects the simulation`() = runTest {
-        repository.simulateError = LoanSimulatorException.Business(message = "Amount above the R$ 50000 limit")
+    fun `should emit translated message when backend rejects the amount`() = runTest {
+        repository.simulateError = LoanSimulatorException.AmountAboveLimit(message = "Amount above the R$ 50000 limit")
         viewModel.onIntent(SimulationIntent.Load)
         viewModel.onIntent(SimulationIntent.AmountChanged("1000"))
         viewModel.onIntent(SimulationIntent.TermChanged("12"))
@@ -81,7 +81,7 @@ class SimulationViewModelTest {
 
         val effect = viewModel.effect.first()
         assertEquals(
-            SimulationEffect.ShowMessage(UiText.Dynamic("Amount above the R$ 50000 limit")),
+            SimulationEffect.ShowMessage(UiText.Resource(R.string.error_amount_max)),
             effect,
         )
         assertFalse(successUiModel().isSubmitting)

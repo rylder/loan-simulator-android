@@ -2,6 +2,8 @@
 
 Android client for the [`loan-simulator`](../loan-simulator) Spring Boot backend, built for the Chapter **"You already know Spring Boot (you just didn't know it yet)"**.
 
+The UI is in Brazilian Portuguese; backend error messages are mapped to local strings.
+
 **Stack:** Kotlin 2.3 · Jetpack Compose (Material 3) · MVI · Koin · Retrofit + kotlinx.serialization · Coroutines/StateFlow
 
 ---
@@ -38,7 +40,7 @@ br.com.techtalk.loansimulator.app
 │   ├── remote         LoanSimulatorApi (Retrofit) + dto/*Dto + BigDecimalSerializer
 │   └── repository     SimulationRepositoryImpl
 ├── domain
-│   ├── exception      LoanSimulatorException (Business / Network / Unexpected)
+│   ├── exception      LoanSimulatorException (AmountAboveLimit / InvalidInput / Business / Network / Unexpected)
 │   ├── model          Simulation, SimulationInput, LoanConditions
 │   ├── repository     SimulationRepository
 │   └── usecase        GetLoanConditionsUseCase, GetLatestSimulationsUseCase, SimulateLoanUseCase

@@ -5,10 +5,14 @@ sealed class LoanSimulatorException(
     cause: Throwable? = null,
 ) : Exception(message, cause) {
 
-    class Business(
+    class AmountAboveLimit(message: String?) : LoanSimulatorException(message)
+
+    class InvalidInput(
         message: String?,
         val fieldErrors: Map<String, String> = emptyMap(),
     ) : LoanSimulatorException(message)
+
+    class Business(message: String?) : LoanSimulatorException(message)
 
     class Network(cause: Throwable) : LoanSimulatorException(cause = cause)
 

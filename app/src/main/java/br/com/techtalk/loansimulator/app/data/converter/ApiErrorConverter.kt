@@ -22,12 +22,22 @@ class ApiErrorConverter(
     private fun convertHttpException(exception: HttpException): LoanSimulatorException {
         val errorBody = exception.response()?.errorBody()?.string().orEmpty()
         val errorResponse = runCatching { json.decodeFromString<ErrorResponseDto>(errorBody) }.getOrNull()
-        val fieldErrors = errorResponse?.fields.orEmpty()
-            .mapNotNull { (field, message) -> message?.let { field to it } }
-            .toMap()
-        return LoanSimulatorException.Business(
-            message = errorResponse?.detail,
-            fieldErrors = fieldErrors,
-        )
+        val message = errorResponse?.detail
+
+        return when (exception.code()) {
+            HTTP_BAD_REQUEST -> LoanSimulatorException.InvalidInput(
+                message = message,
+                fieldErrors = errorResponse?.fields.orEmpty()
+                    .mapNotNull { (field, fieldMessage) -> fieldMessage?.let { field to it } }
+                    .toMap(),
+            )
+            HTTP_UNPROCESSABLE_CONTENT -> LoanSimulatorException.AmountAboveLimit(message)
+            else -> LoanSimulatorException.Business(message)
+        }
+    }
+
+    private companion object {
+        const val HTTP_BAD_REQUEST = 400
+        const val HTTP_UNPROCESSABLE_CONTENT = 422
     }
 }

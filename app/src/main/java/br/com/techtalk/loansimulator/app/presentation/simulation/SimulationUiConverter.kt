@@ -35,7 +35,7 @@ class SimulationUiConverter {
 
     private fun formatCurrency(value: BigDecimal): String = currencyFormat.format(value)
 
-    private fun formatMonthlyRate(value: BigDecimal): String = "${percentFormat.format(value)}/month"
+    private fun formatMonthlyRate(value: BigDecimal): String = "${percentFormat.format(value)} a.m."
 
     private companion object {
         val PROMO_RATE_THRESHOLD = BigDecimal("0.01")
