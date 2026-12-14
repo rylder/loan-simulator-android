@@ -10,7 +10,7 @@ val loanSimulatorBaseUrl: String = providers
 
 android {
     namespace = "br.com.techtalk.loansimulator.app"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "br.com.techtalk.loansimulator.app"
